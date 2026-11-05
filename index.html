@@ -18,25 +18,11 @@
 	
 	<!-- Styles, Icons & Favicon -->
 	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;rect width='100' height='100' rx='28' fill='%23090d16'/&gt;&lt;path d='M32 35 L16 50 L32 65 M68 35 L84 50 L68 65 M56 26 L44 74' stroke='%2338bdf8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/&gt;&lt;/svg&gt;" />
-	<link rel="stylesheet" href="styles.css?v=3" />
+	<link rel="stylesheet" href="styles.css?v=30" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-	<!-- Cool Custom Interactive Cursor -->
-	<div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
-	<div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
-	<div id="cursor-trail" class="cursor-trail" aria-hidden="true"></div>
-
-	<!-- 3D Animated Background Shapes -->
-	<div class="bg-animation" aria-hidden="true">
-		<div class="floating-shape shape-1"></div>
-		<div class="floating-shape shape-2"></div>
-		<div class="floating-shape shape-3"></div>
-		<div class="floating-shape shape-4"></div>
-		<div class="floating-shape shape-5"></div>
-	</div>
-	
-	<!-- Interactive Particle Universe Canvas -->
+	<!-- Subtle Ambient Canvas -->
 	<canvas id="particleCanvas" aria-hidden="true"></canvas>
 
 	<!-- Header / Navigation -->
@@ -55,6 +41,10 @@
 				<a href="#contact" class="nav-link">Contact</a>
 			</nav>
 			<div class="header-actions">
+				<a href="resume.pdf" download="Sudhanshu_Tomar_Resume.pdf" class="btn small header-resume-btn" title="Download Resume">
+					<i class="fa-solid fa-file-arrow-down"></i>
+					<span>Resume</span>
+				</a>
 				<button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
 					<i class="fa-solid fa-sun"></i>
 				</button>
@@ -68,24 +58,28 @@
 			<div class="hero-text">
 				<div class="status-pill">
 					<span class="status-radar"></span>
-					<span class="status-text">Available for Opportunities &amp; Internships</span>
+					<span class="status-text">Available for Software Developer &amp; AI Roles</span>
 				</div>
-				<h1>Hi, I'm <span class="accent">SUDHANSHU TOMAR</span></h1>
+				<h1>Sudhanshu <span class="accent">Tomar</span></h1>
 				
 				<div class="role-terminal">
 					<span class="terminal-prompt">&gt;</span>
-					<span class="role-text" id="roleTyped">Full Stack Developer</span>
+					<span class="role-text" id="roleTyped">AI Intern • Software Developer • Web Designer</span>
 					<span class="cursor-blink">_</span>
 				</div>
 
 				<p class="subtitle">
-					Third-year Computer Science student passionate about crafting scalable full-stack applications, modern interactive interfaces, and exploring AI/ML.
+					Computer Science (AI &amp; ML) undergraduate with hands-on experience in full-stack web development, AI-powered applications, and scalable software solutions.
 				</p>
 				
 				<div class="cta">
-					<a class="btn primary glow-btn" href="#projects">
+					<a class="btn primary" href="#projects">
 						<span>Explore Projects</span>
 						<i class="fa-solid fa-arrow-right"></i>
+					</a>
+					<a class="btn btn-resume" href="resume.pdf" download="Sudhanshu_Tomar_Resume.pdf" target="_blank" title="Download Resume">
+						<i class="fa-solid fa-file-arrow-down"></i>
+						<span>Download Resume</span>
 					</a>
 					<a class="btn ghost" href="#contact">
 						<span>Get in Touch</span>
@@ -114,25 +108,20 @@
 						<span class="stat-label">C++ &amp; Python</span>
 					</div>
 					<div class="stat-card">
-						<span class="stat-num">2026</span>
-						<span class="stat-label">Ready to Impact</span>
+						<span class="stat-num">2028</span>
+						<span class="stat-label">B.Tech (AI &amp; ML)</span>
 					</div>
 				</div>
 			</div>
 			
-			<div class="hero-art" aria-hidden="true">
+			<div class="hero-art">
 				<div class="portrait-shell" id="portraitCard">
 					<div class="portrait-glow"></div>
 					<div class="portrait-frame">
-						<img src="WhatsApp Image 2026-06-26 at 2.24.31 PM.jpeg" alt="Sudhanshu Tomar portrait" class="portrait-image" />
-						<div class="portrait-shine"></div>
+						<img src="WhatsApp Image 2026-06-26 at 2.24.31 PM.jpeg" alt="Sudhanshu Tomar" class="portrait-image" />
 					</div>
-					<div class="floating-pill pill-top-left"><i class="fa-brands fa-react"></i> React</div>
-					<div class="floating-pill pill-top-right"><i class="fa-brands fa-python"></i> Python</div>
-					<div class="floating-pill pill-mid-left"><i class="fa-solid fa-code"></i> C++ / DSA</div>
-					<div class="floating-pill pill-bottom-right"><i class="fa-brands fa-node-js"></i> Node &amp; Mongo</div>
 					<div class="portrait-badge badge-bottom">
-						<span class="badge-icon">⚡</span> Building with code &amp; curiosity
+						<i class="fa-solid fa-laptop-code"></i> Software Engineering • B.Tech CSE
 					</div>
 				</div>
 			</div>
@@ -192,6 +181,12 @@
 						<div class="highlight-chip"><i class="fa-solid fa-layer-group"></i> Full Stack Web Dev</div>
 						<div class="highlight-chip"><i class="fa-solid fa-brain"></i> AI / ML Enthusiast</div>
 						<div class="highlight-chip"><i class="fa-solid fa-laptop-code"></i> Competitive Coding</div>
+					</div>
+					<div class="about-actions" style="margin-top: 22px;">
+						<a class="btn small outline" href="resume.pdf" download="Sudhanshu_Tomar_Resume.pdf" target="_blank">
+							<i class="fa-solid fa-file-arrow-down"></i>
+							<span>Download Full Resume (PDF)</span>
+						</a>
 					</div>
 				</div>
 			</div>
@@ -359,21 +354,56 @@
 		<section id="experience" class="section container reveal">
 			<div class="section-header">
 				<span class="section-tag">Career</span>
-				<h2>Experience &amp; Ambition</h2>
+				<h2>Experience &amp; Leadership</h2>
 			</div>
 			<div class="timeline">
+				<!-- Experience Item 1 -->
 				<div class="timeline-item">
 					<div class="dot"></div>
 					<div class="content card">
 						<div class="timeline-header">
-							<h3><span class="timeline-badge">Active</span> Ready to Make an Impact</h3>
-							<span class="meta">Currently Seeking Opportunities</span>
+							<h3>Software Developer &amp; Web Designer</h3>
+							<span class="meta"><i class="fa-solid fa-code"></i> Engineering &amp; Development</span>
 						</div>
 						<p>
-							Eager to apply my technical engineering skills, full-stack development expertise, and problem-solving mindset to real-world challenges. Currently open for software engineering internships and junior developer opportunities where I can collaborate with talented teams and build exceptional digital products.
+							Developed responsive, modern web applications leveraging React.js, JavaScript, and modern CSS architectures. Architected the AI Disaster Navigator platform with intelligent chatbot integration and built a real-time voice changer utilizing the Web Audio API.
 						</p>
 						<div class="timeline-tags">
-							<span>Software Engineering</span><span>Full-Stack Development</span><span>Problem Solving</span><span>Team Player</span>
+							<span>React.js</span><span>JavaScript</span><span>Web Audio API</span><span>MongoDB</span><span>REST APIs</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Experience Item 2 -->
+				<div class="timeline-item">
+					<div class="dot"></div>
+					<div class="content card">
+						<div class="timeline-header">
+							<h3>Frontend &amp; Backend Intern</h3>
+							<span class="meta"><i class="fa-solid fa-layer-group"></i> Full Stack Internship</span>
+						</div>
+						<p>
+							Engineered full-stack features using React.js, MongoDB, SQL, and robust REST APIs. Integrated secure backend microservices, optimized database schemas, and collaborated through Git and GitHub workflows.
+						</p>
+						<div class="timeline-tags">
+							<span>Full-Stack</span><span>React.js</span><span>MongoDB</span><span>SQL</span><span>REST APIs</span><span>Git</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Experience Item 3 -->
+				<div class="timeline-item">
+					<div class="dot"></div>
+					<div class="content card">
+						<div class="timeline-header">
+							<h3>Google Student Ambassador</h3>
+							<span class="meta"><i class="fa-brands fa-google"></i> Developer Ecosystem</span>
+						</div>
+						<p>
+							Promoting Google developer technologies across campus, organizing technical workshops and developer events, and empowering peers to engage with Google's developer ecosystem and open-source tools.
+						</p>
+						<div class="timeline-tags">
+							<span>Google Technologies</span><span>Community Leadership</span><span>Technical Events</span><span>Mentorship</span>
 						</div>
 					</div>
 				</div>
@@ -525,6 +555,6 @@
 		<i class="fa-solid fa-chevron-up"></i>
 	</button>
 
-	<script src="script.js?v=3"></script>
+	<script src="script.js?v=30"></script>
 </body>
 </html>
