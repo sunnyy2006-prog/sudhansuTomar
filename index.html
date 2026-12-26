@@ -6,7 +6,7 @@
 #loader.done{opacity:0;visibility:hidden}
 #loader div{font-family:'Archivo Black';font-size:clamp(52px,11.5vw,168px);letter-spacing:.02em;text-align:center}
 #fallDot{width:18px;height:18px;border-radius:50%;background:#fff;margin:0 auto 26px;box-shadow:0 0 42px #fff;animation:fall 2.1s cubic-bezier(.5,0,.8,.4) both}
-@keyframes fall{from{transform:translateY(-42vh) scale(.5);opacity:0}70%{opacity:1}82%{transform:translateY(0) scale(1.25);opacity:1}to{transform:translateY(0) scale(0);opacity:0}}
+@keyframes fall{from{transform:translateY(-42vh) scale(.5);opacity:0}70%{opacity:1}to{transform:translateY(0) scale(1.15);opacity:1}}
 #loadWord span{display:inline-block;background:linear-gradient(#fff 20%,#aebbd2 55%,#5f718f);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(90px) rotateX(90deg) rotate(-18deg) skewX(-12deg);animation:flyIn .65s cubic-bezier(.2,.9,.25,1.25) forwards}
 #loadWord span.flip{animation:flipLetter .55s ease both}
 @keyframes flyIn{to{opacity:1;transform:rotate(-3deg) skewX(-6deg)}}
@@ -94,7 +94,7 @@ footer{padding:40px;text-align:center;color:#777}
 const loadWord=document.getElementById('loadWord');
 function setLetters(word,cls){loadWord.innerHTML=word.split('').map((c,i)=>`<span class="${cls||(i<5?'left':'right')}" style="animation-delay:${i*130}ms">${c}</span>`).join('')}
 setTimeout(()=>setLetters('SUDHANSHU'),2150);
-setTimeout(()=>{const target='PORTFOLIO';[...loadWord.children].forEach((el,i)=>{
+setTimeout(()=>{document.getElementById('fallDot').style.opacity='0';const target='PORTFOLIO';[...loadWord.children].forEach((el,i)=>{
  setTimeout(()=>{el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');
  setTimeout(()=>el.textContent=target[i],240)},i*230)})},4700);
 setTimeout(()=>document.getElementById('loader').classList.add('done'),7500);
@@ -102,9 +102,9 @@ const pc=document.getElementById('particles'),px=pc.getContext('2d');let parts=[
 function sizeParticles(){pc.width=pc.clientWidth;pc.height=pc.clientHeight}
 sizeParticles();addEventListener('resize',sizeParticles);
 setTimeout(()=>{const W=pc.width,H=pc.height;
- for(let i=0;i<1700;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());
+ for(let i=0;i<3200;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());
   parts.push({x:Math.random()*W,y:-20-Math.random()*H*.5,
-   tx:W/2+Math.cos(a)*r*W*.24,ty:H*.38+Math.sin(a)*r*H*.30,s:1+Math.random()*2.4,d:Math.random()*.35})}
+   tx:W/2+Math.cos(a)*r*W*.46,ty:H*.42+Math.sin(a)*r*H*.44,s:1+Math.random()*2.4,d:Math.random()*.35})}
  const t0=performance.now();
  (function draw(now){const t=Math.min(1,(now-t0)/2600);px.clearRect(0,0,W,H);
   parts.forEach(q=>{const k=Math.max(0,Math.min(1,(t-q.d)/(1-q.d))),e=1-Math.pow(1-k,3);
