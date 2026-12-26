@@ -12,9 +12,9 @@
 @keyframes flyIn{to{opacity:1;transform:rotate(-3deg) skewX(-6deg)}}
 #loadWord span.left{animation-name:flyLeft}
 #loadWord span.right{animation-name:flyRight}
-@keyframes flyLeft{0%{opacity:0;transform:translate(-180px,90px) rotateX(90deg) rotate(-24deg) skewX(-14deg)}
+@keyframes flyLeft{0%{opacity:0;transform:translate(-140px,190px) rotateX(90deg) rotate(-32deg) skewX(-14deg)}
 100%{opacity:1;transform:rotate(-4deg) skewX(-7deg)}}
-@keyframes flyRight{0%{opacity:0;transform:translate(180px,90px) rotateX(90deg) rotate(24deg) skewX(14deg)}
+@keyframes flyRight{0%{opacity:0;transform:translate(140px,190px) rotateX(90deg) rotate(32deg) skewX(14deg)}
 100%{opacity:1;transform:rotate(4deg) skewX(7deg)}}
 @keyframes flipLetter{0%{opacity:1;transform:rotateX(0)}45%{opacity:.15;transform:rotateX(92deg) scale(1.12)}100%{opacity:1;transform:rotateX(0)}}
 #loadWord span:nth-child(5){animation-name:flyMid}
@@ -95,7 +95,7 @@ footer{padding:40px;text-align:center;color:#777}
 <script>
 const loadWord=document.getElementById('loadWord');
 function setLetters(word,cls){loadWord.innerHTML=word.split('').map((c,i)=>`<span class="${cls||(i<5?'left':'right')}" style="animation-delay:${[7,5,3,1,0,2,4,6,8][i]*170}ms">${c}</span>`).join('')}
-setTimeout(()=>setLetters('SUDHANSHU'),2150);
+setTimeout(()=>setLetters('SUDHANSHU'),2150);setTimeout(()=>document.getElementById('fallDot').style.opacity='0',2850);
 setTimeout(()=>{document.getElementById('fallDot').style.opacity='0';const target='PORTFOLIO';[...loadWord.children].forEach((el,i)=>{
  setTimeout(()=>{el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');
  setTimeout(()=>el.textContent=target[i],240)},i*230)})},4700);
