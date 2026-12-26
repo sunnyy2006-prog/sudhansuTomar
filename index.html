@@ -10,6 +10,12 @@
 #loadWord span{display:inline-block;opacity:0;transform:translateY(90px) rotateX(90deg) rotate(-18deg) skewX(-12deg);animation:flyIn .65s cubic-bezier(.2,.9,.25,1.25) forwards}
 #loadWord span.flip{animation:flipLetter .55s ease both}
 @keyframes flyIn{to{opacity:1;transform:rotate(-3deg) skewX(-6deg)}}
+#loadWord span.left{animation-name:flyLeft}
+#loadWord span.right{animation-name:flyRight}
+@keyframes flyLeft{0%{opacity:0;transform:translate(-180px,90px) rotateX(90deg) rotate(-24deg) skewX(-14deg)}
+100%{opacity:1;transform:rotate(-4deg) skewX(-7deg)}}
+@keyframes flyRight{0%{opacity:0;transform:translate(180px,90px) rotateX(90deg) rotate(24deg) skewX(14deg)}
+100%{opacity:1;transform:rotate(4deg) skewX(7deg)}}
 @keyframes flipLetter{0%{opacity:1;transform:rotateX(0)}45%{opacity:.15;transform:rotateX(92deg) scale(1.12)}100%{opacity:1;transform:rotateX(0)}}
 #loader small{display:block;font-family:Inter;font-size:13px;letter-spacing:.45em;color:#888;margin-top:14px}
 nav{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;mix-blend-mode:difference}
@@ -86,7 +92,7 @@ footer{padding:40px;text-align:center;color:#777}
 </main><footer>Sudhanshu Tomar · Full Stack Developer</footer>
 <script>
 const loadWord=document.getElementById('loadWord');
-function setLetters(word,cls){loadWord.innerHTML=word.split('').map((c,i)=>`<span class="${cls||''}" style="animation-delay:${i*130}ms">${c}</span>`).join('')}
+function setLetters(word,cls){loadWord.innerHTML=word.split('').map((c,i)=>`<span class="${cls||(i<5?'left':'right')}" style="animation-delay:${i*130}ms">${c}</span>`).join('')}
 setTimeout(()=>setLetters('SUDHANSHU'),2150);
 setTimeout(()=>{const target='PORTFOLIO';[...loadWord.children].forEach((el,i)=>{
  setTimeout(()=>{el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');
