@@ -5,7 +5,7 @@
 #loader{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
 #loader.done{opacity:0;visibility:hidden}
 #loader div{font-family:'Archivo Black';font-size:clamp(52px,11.5vw,168px);letter-spacing:.02em;text-align:center}
-#fallDot{width:18px;height:18px;border-radius:50%;background:#fff;margin:0 auto 26px;box-shadow:0 0 42px #fff;animation:fall 2.1s cubic-bezier(.5,0,.8,.4) both}
+#fallDot{position:relative;left:4px;width:18px;height:18px;border-radius:50%;background:#fff;margin:0 auto 26px;box-shadow:0 0 42px #fff;animation:fall 2.1s cubic-bezier(.5,0,.8,.4) both}
 @keyframes fall{from{transform:translateY(-42vh) scale(.5);opacity:0}70%{opacity:1}to{transform:translateY(0) scale(1.15);opacity:1}}
 #loadWord span{display:inline-block;background:linear-gradient(#fff 20%,#aebbd2 55%,#5f718f);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(90px) rotateX(90deg) rotate(-18deg) skewX(-12deg);animation:flyIn .65s cubic-bezier(.2,.9,.25,1.25) forwards}
 #loadWord span.flip{animation:flipLetter .55s ease both}
@@ -17,6 +17,8 @@
 @keyframes flyRight{0%{opacity:0;transform:translate(180px,90px) rotateX(90deg) rotate(24deg) skewX(14deg)}
 100%{opacity:1;transform:rotate(4deg) skewX(7deg)}}
 @keyframes flipLetter{0%{opacity:1;transform:rotateX(0)}45%{opacity:.15;transform:rotateX(92deg) scale(1.12)}100%{opacity:1;transform:rotateX(0)}}
+#loadWord span:nth-child(5){animation-name:flyMid}
+@keyframes flyMid{0%{opacity:0;transform:translateY(120px) rotateX(90deg) rotate(-28deg)}100%{opacity:1;transform:rotate(-14deg) translateY(-8px)}}
 #loader small{display:block;font-family:Inter;font-size:13px;letter-spacing:.45em;color:#888;margin-top:14px}
 nav{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;mix-blend-mode:difference}
 nav b{letter-spacing:.14em}nav a{color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.16em;margin-left:24px}
