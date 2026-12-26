@@ -7,7 +7,7 @@
 #loader div{font-family:'Archivo Black';font-size:clamp(52px,11.5vw,168px);letter-spacing:.02em;text-align:center}
 #fallDot{width:18px;height:18px;border-radius:50%;background:#fff;margin:0 auto 26px;box-shadow:0 0 42px #fff;animation:fall 2.1s cubic-bezier(.5,0,.8,.4) both}
 @keyframes fall{from{transform:translateY(-42vh) scale(.5);opacity:0}70%{opacity:1}82%{transform:translateY(0) scale(1.25);opacity:1}to{transform:translateY(0) scale(0);opacity:0}}
-#loadWord span{display:inline-block;opacity:0;transform:translateY(90px) rotateX(90deg) rotate(-18deg) skewX(-12deg);animation:flyIn .65s cubic-bezier(.2,.9,.25,1.25) forwards}
+#loadWord span{display:inline-block;background:linear-gradient(#fff 20%,#aebbd2 55%,#5f718f);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(90px) rotateX(90deg) rotate(-18deg) skewX(-12deg);animation:flyIn .65s cubic-bezier(.2,.9,.25,1.25) forwards}
 #loadWord span.flip{animation:flipLetter .55s ease both}
 @keyframes flyIn{to{opacity:1;transform:rotate(-3deg) skewX(-6deg)}}
 #loadWord span.left{animation-name:flyLeft}
@@ -21,8 +21,8 @@
 nav{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;mix-blend-mode:difference}
 nav b{letter-spacing:.14em}nav a{color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.16em;margin-left:24px}
 .hero{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(circle at 78% 35%,#2a2a2a,#050505 58%)}
-.hero img{z-index:1;animation:dotIn 2.8s ease 8.7s both;position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:94svh;max-width:72vw;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.12);mask-image:radial-gradient(ellipse 62% 72% at 50% 42%,#000 52%,transparent 78%)}
-.hero .word{z-index:3;position:absolute;left:50%;transform:translateX(-50%);bottom:31svh;font-family:'Archivo Black';font-size:clamp(52px,11.5vw,190px);line-height:.9;letter-spacing:.01em;white-space:nowrap;text-shadow:0 14px 44px rgba(0,0,0,.75)}
+.hero img{z-index:1;animation:dotIn 2.8s ease 8.7s both;position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:86svh;max-width:72vw;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.12);mask-image:radial-gradient(ellipse 62% 72% at 50% 42%,#000 52%,transparent 78%)}
+.hero .word{z-index:3;position:absolute;left:50%;transform:translateX(-50%);bottom:19svh;font-family:'Archivo Black';font-size:clamp(52px,11.5vw,190px);line-height:.9;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(#fff 25%,#aebbd2 60%,#5f718f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .word span{display:block;color:transparent;-webkit-text-stroke:2px #fff}
 .hero .role{z-index:4;position:absolute;left:7vw;bottom:6vh;max-width:520px}
 .hero .role h1{font-size:clamp(24px,3vw,40px);margin:0 0 12px}.hero p{color:#bbb;line-height:1.6}
@@ -104,7 +104,7 @@ sizeParticles();addEventListener('resize',sizeParticles);
 setTimeout(()=>{const W=pc.width,H=pc.height;
  for(let i=0;i<650;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());
   parts.push({x:Math.random()*W,y:-20-Math.random()*H*.5,
-   tx:W/2+Math.cos(a)*r*W*.24,ty:H*.46+Math.sin(a)*r*H*.36,s:1+Math.random()*2.4,d:Math.random()*.35})}
+   tx:W/2+Math.cos(a)*r*W*.24,ty:H*.38+Math.sin(a)*r*H*.30,s:1+Math.random()*2.4,d:Math.random()*.35})}
  const t0=performance.now();
  (function draw(now){const t=Math.min(1,(now-t0)/2600);px.clearRect(0,0,W,H);
   parts.forEach(q=>{const k=Math.max(0,Math.min(1,(t-q.d)/(1-q.d))),e=1-Math.pow(1-k,3);
