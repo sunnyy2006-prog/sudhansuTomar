@@ -13,8 +13,8 @@ section{max-width:920px;margin:auto;padding:56px 22px}
 a{color:#ffcc33}
 .tag{display:inline-block;background:#222238;border-radius:14px;padding:5px 12px;margin:4px}
 </style></head><body>
-<div id="intro">
-<div class="comic">MARVEL-STYLE INTRO</div>
+<div id="intro"><canvas id="bg" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+
 <h1>SUDHANSHU TOMAR</h1>
 <div class="sub">AI Intern • Software Developer • Web Designer<br>Computer Science (AI & ML), B.Tech 2028, Lloyd Institute</div>
 <div><a class="btn" href="#work">Explore Projects</a><a class="btn" href="resume.pdf">Download Resume</a><a class="btn" href="mailto:stomar532006@gmail.com">Get in Touch</a></div>
@@ -29,4 +29,10 @@ a{color:#ffcc33}
 <div class="card"><h3>FraudShield AI</h3><p>Detects UPI, WhatsApp and SMS scams with risk score.</p><a href="https://fraudshield-ai-o62y.vercel.app">Live</a> • <a href="https://github.com/sunnyy2006-prog/fraudshield-ai">GitHub</a></div>
 </section>
 <section><h2>Contact</h2><p><a href="https://github.com/sunnyy2006-prog">GitHub</a> • <a href="https://www.linkedin.com/in/sudhanshu-tomar-3b922b312">LinkedIn</a> • <a href="mailto:stomar532006@gmail.com">stomar532006@gmail.com</a></p></section>
-</body></html>
+<script>
+const c=document.getElementById('bg'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+let t=0;function draw(){t+=.016;x.fillStyle='#0a0a12';x.fillRect(0,0,c.width,c.height);
+for(let i=0;i<90;i++){const px=(i*137+t*60)%c.width,py=(i*89)%c.height;
+x.beginPath();x.arc(px,py,2+Math.sin(t*3+i)*1.4,0,7);x.fillStyle=i%3?'#e62429':'#ffcc33';x.fill();}
+requestAnimationFrame(draw);}draw();
+</script></body></html>
