@@ -23,7 +23,7 @@
 nav{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;mix-blend-mode:difference}
 nav b{letter-spacing:.14em}nav a{color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.16em;margin-left:24px}
 .hero{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(circle at 78% 35%,#2a2a2a,#050505 58%)}
-.hero img{z-index:1;animation:dotIn 2.8s ease 8.7s both;position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:86svh;max-width:72vw;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.12);mask-image:radial-gradient(circle,#000 2.3px,transparent 2.8px),radial-gradient(ellipse 62% 72% at 50% 42%,#000 52%,transparent 78%);mask-size:7px 7px,100% 100%;mask-composite:intersect;-webkit-mask-composite:source-in}
+.hero img{z-index:1;animation:dotIn 2.8s ease 10.2s both;position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:86svh;max-width:72vw;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.12);mask-image:radial-gradient(circle,#000 2.3px,transparent 2.8px),radial-gradient(ellipse 62% 72% at 50% 42%,#000 52%,transparent 78%);mask-size:7px 7px,100% 100%;mask-composite:intersect;-webkit-mask-composite:source-in}
 .hero .word{z-index:3;position:absolute;left:50%;transform:translateX(-50%);bottom:19svh;font-family:'Archivo Black';font-size:clamp(52px,11.5vw,190px);line-height:.9;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(#fff 25%,#aebbd2 60%,#5f718f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .word span{display:block;color:transparent;-webkit-text-stroke:2px #fff}
 .hero .role{z-index:4;position:absolute;left:7vw;bottom:6vh;max-width:520px}
@@ -103,22 +103,22 @@ setTimeout(()=>document.getElementById('loader').classList.add('done'),7500);
 const pc=document.getElementById('particles'),px=pc.getContext('2d');let parts=[];
 function sizeParticles(){pc.width=pc.clientWidth;pc.height=pc.clientHeight}
 sizeParticles();addEventListener('resize',sizeParticles);
-setTimeout(()=>{const W=pc.width,H=pc.height;
- for(let i=0;i<3200;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());
-  parts.push({x:Math.random()*W,y:-20-Math.random()*H*.5,
-   tx:W/2+Math.cos(a)*r*W*.46,ty:H*.42+Math.sin(a)*r*H*.44,s:1+Math.random()*2.4,d:Math.random()*.35})}
+setTimeout(()=>{const W=pc.width,H=pc.height,img=document.querySelector('.hero img');
+ const off=document.createElement('canvas');off.width=170;off.height=225;
+ const ox=off.getContext('2d');ox.drawImage(img,0,0,170,225);
+ const data=ox.getImageData(0,0,170,225).data,targets=[];
+ for(let y=0;y<225;y+=2)for(let x=0;x<170;x+=2){const i=(y*170+x)*4;
+  const lum=(data[i]+data[i+1]+data[i+2])/3;
+  if(lum>72&&lum<235)targets.push([x/170,y/225,lum])}
+ const pw=Math.min(W*.52,560),ph=pw*225/170,x0=W/2-pw/2,y0=H*.06;
+ targets.forEach(t=>parts.push({x:Math.random()*W,y:Math.random()*H,
+  tx:x0+t[0]*pw,ty:y0+t[1]*ph,s:.7+t[2]/130,d:Math.random()*.3}));
  const t0=performance.now();
- (function draw(now){const t=Math.min(1,(now-t0)/2600);px.clearRect(0,0,W,H);
+ (function draw(now){const t=Math.min(1,(now-t0)/3400);px.clearRect(0,0,W,H);
   parts.forEach(q=>{const k=Math.max(0,Math.min(1,(t-q.d)/(1-q.d))),e=1-Math.pow(1-k,3);
-   px.globalAlpha=.25+.75*e;px.fillStyle='#fff';px.beginPath();
+   px.globalAlpha=.15+.85*e;px.fillStyle='#fff';px.beginPath();
    px.arc(q.x+(q.tx-q.x)*e,q.y+(q.ty-q.y)*e,q.s,0,7);px.fill()});
-  px.globalAlpha=t>.82?1-(t-.82)/.18:1;
-  if(t<1)requestAnimationFrame(draw);else px.clearRect(0,0,W,H)})(t0)},7450);
-addEventListener('scroll',()=>{const y=scrollY,k=Math.min(1,y/650);
- const img=document.querySelector('.hero img');
- img.style.opacity=1-k*.92;img.style.filter=`grayscale(1) contrast(1.45) blur(${k*7}px)`;
- document.querySelector('.hero .word').style.transform=`translateX(-50%) translateY(${-y*.28}px)`;
- document.getElementById('particles').style.opacity=1-k},{passive:true});
+  px.globalAlpha=1;if(t<1)requestAnimationFrame(draw)})(t0)},7450);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const play=document.getElementById('play');
