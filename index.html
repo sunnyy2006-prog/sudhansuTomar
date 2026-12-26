@@ -25,9 +25,9 @@ nav b{letter-spacing:.14em}nav a{color:#fff;text-decoration:none;font-size:12px;
 .dots{position:absolute;z-index:2;left:14vw;bottom:0;width:72vw;height:100%;pointer-events:none;
 background-image:radial-gradient(circle,#fff 1.4px,transparent 1.7px);background-size:9px 9px;
 mask-image:linear-gradient(to left,#000 35%,transparent 92%);opacity:.5;animation:dotsFade 2.8s ease 4.15s both}
-@keyframes dotIn{0%{opacity:0;filter:grayscale(1) contrast(1.4) brightness(1.8);transform:scale(1.06)}
+@keyframes dotIn{0%{opacity:0;filter:grayscale(1) contrast(1.4) brightness(1.8);transform:translateX(-50%) scale(1.06)}
 45%{opacity:.55;filter:grayscale(1) contrast(1.25) brightness(1.25)}
-100%{opacity:1;filter:grayscale(1) contrast(1.12);transform:scale(1)}}
+100%{opacity:1;filter:grayscale(1) contrast(1.12);transform:translateX(-50%) scale(1)}}
 @keyframes dotsFade{0%{opacity:.95;background-size:7px 7px}100%{opacity:.16;background-size:13px 13px}}
 .marquee{overflow:hidden;border-block:1px solid #333;padding:16px 0;white-space:nowrap;font-family:'Archivo Black';font-size:28px}
 .marquee div{display:inline-block;animation:move 18s linear infinite}@keyframes move{to{transform:translateX(-50%)}}
