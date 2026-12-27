@@ -9,7 +9,7 @@
 #loader{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
 #loader.done{opacity:0;visibility:hidden}
 #loader div{font-family:'Archivo Black';font-size:clamp(52px,11.5vw,168px);letter-spacing:.02em;text-align:center}
-#fallDot{position:relative;left:4px;width:18px;height:18px;border-radius:50%;background:#fff;margin:0 auto 26px;box-shadow:0 0 42px #fff;animation:fall 2.1s cubic-bezier(.5,0,.8,.4) both}
+#fallDot{transition:opacity .35s;position:relative;left:4px;width:18px;height:18px;border-radius:50%;background:#fff;margin:0 auto 26px;box-shadow:0 0 42px #fff;animation:fall 2.1s cubic-bezier(.5,0,.8,.4) both}
 @keyframes fall{from{transform:translateY(-42vh) scale(.5);opacity:0}70%{opacity:1}to{transform:translateY(0) scale(1.15);opacity:1}}
 #loadWord span{display:inline-block;background:linear-gradient(#fff 20%,#aebbd2 55%,#5f718f);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(90px) rotateX(90deg) rotate(-18deg) skewX(-12deg);animation:flyIn .65s cubic-bezier(.2,.9,.25,1.25) forwards}
 #loadWord span.flip{animation:flipLetter .55s ease both}
