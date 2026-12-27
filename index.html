@@ -27,7 +27,7 @@
 nav{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;mix-blend-mode:difference}
 nav b{letter-spacing:.14em}nav a{color:#fff;transition:.25s}nav a:hover{color:#ff6a3d}nav a{text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.16em;margin-left:24px}
 .hero{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(circle at 78% 35%,#2a2a2a,#050505 58%)}
-.hero img{z-index:1;animation:dotIn 2.8s ease 10.2s both;opacity:.10;position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:86svh;max-width:72vw;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.12);mask-image:radial-gradient(circle,#000 2.3px,transparent 2.8px),radial-gradient(ellipse 62% 72% at 50% 42%,#000 52%,transparent 78%);mask-size:7px 7px,100% 100%;mask-composite:intersect;-webkit-mask-composite:source-in}
+.hero img{z-index:1;animation:dotIn 2.8s ease 10.2s both;opacity:.20;position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:86svh;max-width:72vw;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.12);mask-image:radial-gradient(circle,#000 2.3px,transparent 2.8px),radial-gradient(ellipse 62% 72% at 50% 42%,#000 52%,transparent 78%);mask-size:7px 7px,100% 100%;mask-composite:intersect;-webkit-mask-composite:source-in}
 .hero .word{z-index:3;position:absolute;left:50%;transform:translateX(-50%);bottom:19svh;font-family:'Archivo Black';font-size:clamp(52px,11.5vw,190px);line-height:.9;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(#fff 25%,#aebbd2 60%,#5f718f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .word span{display:block;color:transparent;-webkit-text-stroke:2px #fff}
 .hero .role{z-index:4;position:absolute;left:7vw;bottom:6vh;max-width:520px}
@@ -111,7 +111,7 @@ setTimeout(()=>setLetters('SUDHANSHU'),2150);setTimeout(()=>document.getElementB
 setTimeout(()=>{document.getElementById('fallDot').style.opacity='0';const target='PORTFOLIO';[...loadWord.children].forEach((el,i)=>{
  setTimeout(()=>{el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');
  setTimeout(()=>el.textContent=target[i],240)},i*230)})},4700);
-setTimeout(()=>document.getElementById('loader').classList.add('done'),7500);
+setTimeout(()=>document.getElementById('loader').classList.add('done'),9200);
 const pc=document.getElementById('particles'),px=pc.getContext('2d');let parts=[];
 function sizeParticles(){pc.width=pc.clientWidth;pc.height=pc.clientHeight}
 sizeParticles();addEventListener('resize',sizeParticles);
@@ -119,7 +119,7 @@ setTimeout(()=>{const W=pc.width,H=pc.height,img=document.querySelector('.hero i
  const off=document.createElement('canvas');off.width=170;off.height=225;
  const ox=off.getContext('2d');ox.drawImage(img,img.naturalWidth*.16,img.naturalHeight*.05,img.naturalWidth*.68,img.naturalHeight*.58,0,0,170,225);
  const data=ox.getImageData(0,0,170,225).data,targets=[];
- for(let y=0;y<225;y+=2)for(let x=0;x<170;x+=2){const i=(y*170+x)*4;
+ for(let y=0;y<225;y+=1)for(let x=0;x<170;x+=1){const i=(y*170+x)*4;
   const lum=(data[i]+data[i+1]+data[i+2])/3;
   if(lum>72&&lum<235)targets.push([x/170,y/225,lum])}
  const pw=Math.min(W*.52,560),ph=pw*225/170,x0=W/2-pw/2,y0=H*.06;
@@ -130,7 +130,7 @@ setTimeout(()=>{const W=pc.width,H=pc.height,img=document.querySelector('.hero i
   parts.forEach(q=>{const k=Math.max(0,Math.min(1,(t-q.d)/(1-q.d))),e=1-Math.pow(1-k,3);
    px.globalAlpha=.15+.85*e;px.fillStyle='#fff';px.beginPath();
    px.arc(q.x+(q.tx-q.x)*e+Math.sin(now/900+q.tx)*1.6*e,q.y+(q.ty-q.y)*e+Math.cos(now/1100+q.ty)*1.6*e,q.s,0,7);px.fill()});
-  px.globalAlpha=1;requestAnimationFrame(draw)})(t0)},7450);
+  px.globalAlpha=1;requestAnimationFrame(draw)})(t0)},9300);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const play=document.getElementById('play');
