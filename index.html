@@ -116,21 +116,25 @@ const pc=document.getElementById('particles'),px=pc.getContext('2d');let parts=[
 function sizeParticles(){pc.width=pc.clientWidth;pc.height=pc.clientHeight}
 sizeParticles();addEventListener('resize',sizeParticles);
 setTimeout(()=>{const W=pc.width,H=pc.height,img=document.querySelector('.hero img');
- const off=document.createElement('canvas');off.width=170;off.height=225;
- const ox=off.getContext('2d');ox.drawImage(img,img.naturalWidth*.16,img.naturalHeight*.05,img.naturalWidth*.68,img.naturalHeight*.58,0,0,170,225);
- const data=ox.getImageData(0,0,170,225).data,targets=[];
- for(let y=0;y<225;y+=1)for(let x=0;x<170;x+=1){const i=(y*170+x)*4;
-  const lum=(data[i]+data[i+1]+data[i+2])/3;
-  if(lum>72&&lum<235)targets.push([x/170,y/225,lum])}
- const pw=Math.min(W*.52,560),ph=pw*225/170,x0=W/2-pw/2,y0=H*.06;
- targets.forEach(t=>parts.push({x:Math.random()*W,y:H+Math.random()*H*.55,
-  tx:x0+t[0]*pw,ty:y0+t[1]*ph,s:.7+t[2]/130,d:Math.random()*.3}));
- const t0=performance.now();
- (function draw(now){const t=Math.min(1,(now-t0)/3400);px.clearRect(0,0,W,H);
-  parts.forEach(q=>{const k=Math.max(0,Math.min(1,(t-q.d)/(1-q.d))),e=1-Math.pow(1-k,3);
-   px.globalAlpha=.15+.85*e;px.fillStyle='#fff';px.beginPath();
-   px.arc(q.x+(q.tx-q.x)*e+Math.sin(now/900+q.tx)*1.6*e,q.y+(q.ty-q.y)*e+Math.cos(now/1100+q.ty)*1.6*e,q.s,0,7);px.fill()});
-  px.globalAlpha=1;requestAnimationFrame(draw)})(t0)},9300);
+ const h=Math.min(H*.88,W*1.15),w=h*.72,step=2.6,cols=Math.round(w/step),rows=Math.round(h/step);
+ const off=document.createElement('canvas');off.width=cols;off.height=rows;
+ const ox=off.getContext('2d');ox.drawImage(img,0,0,cols,rows);
+ const d=ox.getImageData(0,0,cols,rows).data;
+ const bg=[0,1,2].map(k=>(d[k]+d[(cols-1)*4+k])/2);
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const n=(j*cols+i)*4;
+  if(Math.hypot(d[n]-bg[0],d[n+1]-bg[1],d[n+2]-bg[2])<38)continue;
+  const l=(d[n]*.3+d[n+1]*.6+d[n+2]*.1)/255;if(l<.08)continue;
+  parts.push({x:Math.random()*W,y:H+Math.random()*H*.4,tx:(W-w)/2+i*step,ty:H-h-6+j*step,a:Math.min(1,.12+l*l*1.3)})}
+ let mx=-999,my=-999;
+ pc.parentElement.onpointermove=e=>{const r=pc.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};
+ (function draw(){px.clearRect(0,0,W,H);px.fillStyle='#eef4ff';
+  for(const q of parts){const dx=q.x-mx,dy=q.y-my,qq=dx*dx+dy*dy;
+   if(qq<4900&&qq>0){const f=(70-Math.sqrt(qq))/9;q.x+=dx/Math.sqrt(qq)*f;q.y+=dy/Math.sqrt(qq)*f}
+   q.x+=(q.tx-q.x)*.045;q.y+=(q.ty-q.y)*.045;
+   px.globalAlpha=q.a;px.fillRect(q.x,q.y,1.7,1.7)}
+  px.globalAlpha=1;requestAnimationFrame(draw)})()},9300);
+addEventListener('scroll',()=>{const k=Math.min(1,scrollY/650);
+ document.getElementById('particles').style.opacity=1-k},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const play=document.getElementById('play');
